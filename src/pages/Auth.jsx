@@ -31,11 +31,7 @@ const Auth = ({ isFromRegister }) => {
       if (apiResponse.status == 201) {
         toast.success("Successfully registered");
         clearValues();
-        if(apiResponse.data.user.userType=="admmin"){
-          navigate('/admin')
-        }else{
-          navigate('/')
-        }
+        navigate('/login')
       } else {
         toast.error(apiResponse.response.data.message);
       }
@@ -59,7 +55,11 @@ const Auth = ({ isFromRegister }) => {
         
         toast.success("Login successfull");
         clearValues();
-        navigate("/");
+        if(apiResponse.data.user.userType=="admmin"){
+          navigate('/admin')
+        }else{
+          navigate('/')
+        }
       } else {
         toast.error(apiResponse.response.data.message);
       }
